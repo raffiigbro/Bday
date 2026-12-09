@@ -1,2 +1,158 @@
-<h1>Happy Birthday</h1>
-<p>It worked.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: radial-gradient(circle at top, #1f1b2e, #0e0d14);
+      color: #f4f1ea;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    .card {
+      width: min(100%, 520px);
+      background: #181622;
+      border: 1px solid #2e2a40;
+      border-radius: 20px;
+      padding: 1.75rem 1.4rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .cover {
+      text-align: center;
+      padding: 2.75rem 1.4rem;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .tag {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #a79fc4;
+    }
+    h1 {
+      margin: 0.6rem 0 1rem;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.85rem 1.4rem;
+      background: #ff6b6b;
+      color: #120f18;
+      font: 700 1rem/1 system-ui, sans-serif;
+    }
+    .pill {
+      background: #2a263b;
+      color: #f4f1ea;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.88rem;
+    }
+    figure {
+      margin: 1.5rem 0;
+      padding: 0.65rem 0.65rem 0.9rem;
+      background: #221f30;
+      border: 1px solid #35304a;
+      border-radius: 14px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #bfb8d9;
+    }
+    .coupon {
+      margin-top: 1.5rem;
+      padding: 1.15rem;
+      border: 1.5px dashed #ff6b6b;
+      border-radius: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <audio id="song" src="song.mp3" loop preload="auto"></audio>
+
+  <section id="cover" class="card cover">
+    <p class="tag">FOR FRIEND</p>
+    <h1>A birthday letter</h1>
+    <button id="open" type="button">Open envelope</button>
+  </section>
+
+  <article id="letter" class="card" hidden>
+    <div class="top">
+      <span class="tag">BIRTHDAY EDITION</span>
+      <button id="toggle" class="pill" type="button">Pause song</button>
+    </div>
+
+    <h1>Happy Birthday</h1>
+    <p>Put your actual message here.</p>
+
+    <figure>
+      <img src="us.jpg" alt="Photo of us">
+      <figcaption>Put your caption here.</figcaption>
+    </figure>
+
+    <div class="coupon">
+      <p id="deal">One treat, your pick, no arguing.</p>
+      <button id="claim" type="button">Claim gift</button>
+    </div>
+
+    <p><em>— Raffi</em></p>
+  </article>
+
+  <script>
+    const song = document.getElementById("song");
+    const toggle = document.getElementById("toggle");
+    song.volume = 0.5;
+
+    document.getElementById("open").onclick = async () => {
+      document.getElementById("cover").hidden = true;
+      document.getElementById("letter").hidden = false;
+      try {
+        await song.play();
+        toggle.textContent = "Pause song";
+      } catch {
+        toggle.textContent = "Play song";
+      }
+    };
+
+    toggle.onclick = async () => {
+      if (song.paused) {
+        await song.play();
+        toggle.textContent = "Pause song";
+      } else {
+        song.pause();
+        toggle.textContent = "Play song";
+      }
+    };
+
+    document.getElementById("claim").onclick = (e) => {
+      document.getElementById("deal").textContent = "Claimed. Screenshot this.";
+      e.target.disabled = true;
+      e.target.textContent = "Claimed";
+    };
+  </script>
+</body>
+</html>
